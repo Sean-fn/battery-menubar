@@ -100,10 +100,14 @@ export default function Command() {
 
   const iconColor = !stats
     ? Color.SecondaryText
-    : stats.latest.charging && stats.latest.capacity == 1
-    ? undefined
-    : stats.latest.charging
+    : stats.latest.chargingStatus === "fully charged" || stats.latest.chargingStatus === "on hold"
+    ? Color.Green
+    : stats.latest.chargingStatus === "charging"
     ? Color.Blue
+    : stats.latest.chargingStatus === "discharging" && stats.latest.lowPowerMode
+    ? Color.Yellow
+    : stats.latest.chargingStatus === "discharging" && stats.latest.capacity < 0.3
+    ? Color.Red
     : remainingColor
     ? remainingColor
     : powerColor
