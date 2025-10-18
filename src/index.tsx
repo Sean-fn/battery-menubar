@@ -68,6 +68,8 @@ export default function Command() {
 
   const batteryColor = !stats
     ? undefined
+    : stats.latest.chargingStatus === "fully charged" || stats.latest.chargingStatus === "on hold"
+    ? Color.Green
     : stats.latest.charging
     ? Color.Blue
     : stats.latest.capacity < 0.1
