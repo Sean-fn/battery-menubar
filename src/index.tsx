@@ -154,7 +154,17 @@ export default function Command() {
                 source: stats.latest.connected ? Icon.BatteryCharging : Icon.Battery,
                 tintColor: batteryColor,
               }}
-              subtitle={stats.latest.charging ? "Charging" : "Discharging"}
+              subtitle={
+                stats.latest.chargingStatus === "fully charged"
+                  ? "Fully Charged"
+                  : stats.latest.chargingStatus === "on hold"
+                  ? "Charging on Hold"
+                  : stats.latest.chargingStatus === "charging"
+                  ? "Charging"
+                  : stats.latest.chargingStatus === "discharging"
+                  ? "Discharging"
+                  : "Unknown"
+              }
               title={`${Math.round(stats.latest.capacity * 100)}%`}
               onAction={openBatterySettings}
             />
