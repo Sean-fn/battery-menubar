@@ -24,9 +24,9 @@ export const getBatteryState = async () => {
 
   const isCharging = batt.IsCharging === true || batt.IsCharging === "Yes";
   const isFullyCharged = batt.FullyCharged === true || batt.FullyCharged === "Yes";
-  
+
   let chargingStatus: "on hold" | "fully charged" | "charging" | "discharging" | "unknown";
-  
+
   if (isFullyCharged) {
     chargingStatus = "fully charged";
   } else if (connected && !isCharging) {
