@@ -196,7 +196,7 @@ export default function Command() {
                 tintColor: powerColor,
               }}
               title={stats.latest.watts ? `${Math.round(Math.abs(stats.latest.watts))}W` : "--"}
-              subtitle={stats.latest.charging ? "Power input (~1 min)" : "Power draw (~1 min)"}
+              subtitle={stats.latest.chargingStatus === "charging" ? "Power input (~1 min)" : "Power draw (~1 min)"}
               onAction={openBatterySettings}
             />
 
